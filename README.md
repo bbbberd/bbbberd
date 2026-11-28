@@ -44,8 +44,8 @@ github : github.com/bbbberd
 
 $ spotifyctl status
 last_played:
-> Justin Timberlake - Rock Your Body
-  ⣀⣀⣀⣤⣤⣀⣀⣤⣤⣀⣀⣀⣤⣤⣤⣤⣤⣤⣀⣀⣤⣤⣀⣤  [ idle ]
+> Justin Timberlake - Mirrors
+  ⣤⣤⣀⣀⣀⣀⣤⣀⣀⣀⣤⣀⣤⣤⣤⣀⣀⣤⣤⣤⣀⣀⣀⣤  [ idle ]
 ```
 <td valign="top" width="48%">
 <div align="center">
