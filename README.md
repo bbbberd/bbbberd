@@ -44,8 +44,8 @@ github : github.com/bbbberd
 
 $ spotifyctl status
 last_played:
-> Justin Timberlake - Mirrors
-  ⣤⣤⣀⣀⣀⣀⣤⣀⣀⣀⣤⣀⣤⣤⣤⣀⣀⣤⣤⣤⣀⣀⣀⣤  [ idle ]
+> Clown Core - Truth and Life
+  ⣀⣀⣤⣀⣀⣀⣤⣤⣀⣀⣀⣤⣀⣀⣀⣀⣀⣀⣤⣤⣤⣤⣤⣤  [ idle ]
 ```
 <td valign="top" width="48%">
 <div align="center">
