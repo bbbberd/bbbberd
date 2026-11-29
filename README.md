@@ -44,8 +44,8 @@ github : github.com/bbbberd
 
 $ spotifyctl status
 last_played:
-> Clown Core - Truth and Life
-  ⣀⣀⣤⣀⣀⣀⣤⣤⣀⣀⣀⣤⣀⣀⣀⣀⣀⣀⣤⣤⣤⣤⣤⣤  [ idle ]
+> Michael Jackson - Love Never Felt So Good
+  ⣀⣤⣤⣤⣀⣀⣀⣀⣤⣀⣀⣀⣀⣤⣤⣤⣀⣤⣤⣤⣤⣤⣀⣀  [ idle ]
 ```
 <td valign="top" width="48%">
 <div align="center">
