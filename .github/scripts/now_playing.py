@@ -45,13 +45,13 @@ new_text = f"{label}\n> {artist} - {title}\n  {bars}  {status}"
 with open("README.md", encoding="utf-8") as f:
     readme = f.read()
 
-# Match only the label line, the "> Artist - Title" line, and the optional
-# bar line (blocks or braille). Nothing after that is touched.
+# Tolerates trailing spaces and CRLF line endings. Matches only the label
+# line, the "> Artist - Title" line, and the optional bar line.
 pattern = (
-    r"(\$ spotifyctl status\n)"
-    r"(?:now_playing|last_played):\n"
-    r"> [^\n]*\n"
-    r"(?: {2}[\u2581-\u2588\u2800-\u28ff][^\n]*\n)?"
+    r"(\$ spotifyctl status[ \t]*\r?\n)"
+    r"[ \t]*(?:now_playing|last_played):[ \t]*\r?\n"
+    r"[ \t]*> [^\n]*\n"
+    r"(?:[ \t]*[\u2581-\u2588\u2800-\u28ff][^\n]*\n)?"
 )
 readme, count = re.subn(
     pattern, lambda m: m.group(1) + new_text + "\n", readme, count=1
@@ -59,6 +59,12 @@ readme, count = re.subn(
 
 if count == 0:
     print("ERROR: could not find the '$ spotifyctl status' block in README.md")
+    idx = readme.find("spotifyctl")
+    if idx == -1:
+        print("The text 'spotifyctl' does not appear in README.md at all.")
+    else:
+        print("README text around it:")
+        print(repr(readme[max(0, idx - 20): idx + 300]))
     sys.exit(1)
 
 with open("README.md", "w", encoding="utf-8") as f:
