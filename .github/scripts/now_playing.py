@@ -1,4 +1,5 @@
-import os, re, json, sys, hashlib, urllib.request, urllib.parse
+import os, re, json, sys, time, hashlib
+import urllib.request, urllib.parse, urllib.error
 
 user = os.environ["LASTFM_USER"].strip()
 key = os.environ["LASTFM_API_KEY"].strip()
@@ -10,8 +11,28 @@ url = "https://ws.audioscrobbler.com/2.0/?" + urllib.parse.urlencode({
     "format": "json",
     "limit": 1,
 })
-with urllib.request.urlopen(url, timeout=20) as r:
-    data = json.load(r)
+req = urllib.request.Request(url, headers={
+    "User-Agent": "bbbberd-profile-readme/1.0 (github.com/bbbberd/bbbberd)",
+    "Accept": "application/json",
+})
+
+data = None
+for attempt in range(1, 4):
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            data = json.load(r)
+        break
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")[:300]
+        print(f"Attempt {attempt}: HTTP {e.code} {e.reason}")
+        print("Response body:", body)
+    except Exception as e:
+        print(f"Attempt {attempt}: {type(e).__name__}: {e}")
+    time.sleep(5)
+
+if data is None:
+    print("Could not reach Last.fm, leaving README unchanged.")
+    sys.exit(0)
 
 if "error" in data:
     print("Last.fm error:", data.get("message"))
