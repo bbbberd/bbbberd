@@ -44,7 +44,7 @@ github : github.com/bbbberd
 
 $ spotifyctl status
 last_played:
-> Justin Timberlake - Rock Your Body
+> Clowncore - Two
   ⣀⣀⣀⣤⣤⣀⣀⣤⣤⣀⣀⣀⣤⣤⣤⣤⣤⣤⣀⣀⣤⣤⣀⣤  [ idle ]
 ```
 <td valign="top" width="48%">
