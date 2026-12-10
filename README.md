@@ -7,7 +7,7 @@
 # FADLI BIRDIE ZEINDA
 ```bash
 Software Engineer
-Desktop | Web | Graphics | Game
+Web | Graphics | Game | AI/ML
 Performance Goblin
 ```
 <table>
